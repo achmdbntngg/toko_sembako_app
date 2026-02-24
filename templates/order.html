@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Sembako</title>
+</head>
+<body>
+    
+    <h1>🛒 Order Sembako</h1>
+
+    <form method="POST">
+        <input type="text" name="nama" placeholder="Nama kamu" required>
+        <input type="text" name="lokasi" placeholder="Lokasi pengantaran" required>
+        <input type="number" name="jumlah" placeholder="Jumlah beli" min="1" required>
+
+        <select name="variant_id" required>
+    {% for v in variants %}
+        <option value="{{ v.id }}">
+            {{ v.nama }} - {{ v.jenis }} (Stok: {{ v.stok }})
+        </option>
+    {% endfor %}
+</select>
+
+        
+
+        <button type="submit">Order via WhatsApp</button>
+    </form>
+<h2>📋 Daftar Product</h2>
+<ul>
+    {% for p in products %}
+        <li>
+            {{ p.nama }}
+            
+        </li>
+    {% endfor %}
+</ul>
+<h2>📋 Daftar Varian</h2>
+<ul>
+{% for v in variants %}
+    <li>
+        {{ v.nama }} - {{ v.jenis }}
+        | Stok: {{ v.stok }}
+        | Harga: Rp{{ v.harga_jual }}
+    </li>
+{% endfor %}
+</ul>
+</body>
+</html>

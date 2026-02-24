@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Dashboard</title>
+</head>
+<body>
+<body>
+    {% include "navbar.html" %}
+<h1>Dashboard Owner 👑</h1>
+
+<p>Total Omzet: Rp {{ total_omzet }}</p>
+<p>Total Transaksi: {{ total_transaksi }}</p>
+<hr>
+<h2>Insight Bisnis 🔎</h2>
+
+<p>
+Produk Terlaris:
+{% if top_product %}
+{{ top_product["product_name"] }} - {{ top_product["variant_name"] }}
+{% else %}
+Belum ada data
+{% endif %}
+</p>
+
+
+<p>
+Hari Paling Sibuk:
+{{ busiest_day["tanggal"] if busiest_day else "-" }}
+</p>
+
+<p>
+Rata-rata Omzet Harian:
+Rp {{ avg_daily | round(0) }}
+</p>
+
+<hr>
+
+<hr>
+<h2>Grafik Penjualan Harian 📊</h2>
+
+<canvas id="salesChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const salesData = JSON.parse('{{ sales_per_day | tojson | safe }}');
+    // Ensure salesData is an array
+    if (!Array.isArray(salesData)) {
+        console.error('salesData is not an array:', salesData);
+        salesData = [];
+    }
+    const labels = salesData.map(item => item.tanggal);
+    const data = salesData.map(item => item.total_harian);
+
+    const ctx = document.getElementById('salesChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Omzet Harian',
+                data: data,
+                borderWidth: 2,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+
+
+<hr>
+<a href="/report">Lihat Laporan</a><br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>

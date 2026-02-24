@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laporan Penjualan</title>
+</head>
+<body>
+<body>
+    {% include "navbar.html" %}
+<h1>📊 Laporan Omzet Harian</h1>
+
+<ul>
+    {% for o in omzet_harian %}
+        <li>{{ o["tanggal"] }} — Rp{{ o["omzet"] }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<h2>🔥 Produk Terlaris</h2>
+
+<ul>
+    {% for p in produk_laris %}
+        <li>
+            {{ p["nama"] }} ({{ p["jenis"] }}) — {{ p["total_terjual"] }} terjual
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h2>🧾 Ringkasan</h2>
+<ul>
+    
+    <p>Total Transaksi: {{ ringkasan["total_transaksi"] }}</p>
+    <p>Total Barang Terjual: {{ ringkasan["total_barang"] }}</p>
+    <p>Total Omzet: Rp{{ ringkasan["total_omzet"] }}</p>
+</ul>
+
+<form method="get">
+    <input type="date" name="start" required>
+    <input type="date" name="end" required>
+    <button type="submit">Filter</button>
+</form>
+
+<a href="/">⬅️ Kembali</a>
+
+</body>
+</html>

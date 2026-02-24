@@ -1,0 +1,18 @@
+<nav>
+    <a href="/">Home</a>
+
+    {% if session.get("role") == "owner" %}
+        <a href="/owner">Owner Dashboard</a>
+        <a href="/report">Report</a>
+        <a href="/sales">Sales</a>
+
+    {% elif session.get("role") == "kasir" %}
+        <a href="/kasir">Kasir Dashboard</a>
+        <a href="/sales">Sales</a>
+    {% endif %}
+
+    {% if session.get("role") %}
+        <a href="/logout">Logout</a>
+    {% endif %}
+</nav>
+<hr>

@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kasir Dashboard</title>
+</head>
+<body>
+    {% include "navbar.html" %}
+<h1>Dashboard Kasir 🧾</h1>
+
+<p>Selamat bekerja {{ session.username }}</p>
+
+<a href="/sales">Input Penjualan</a><br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>

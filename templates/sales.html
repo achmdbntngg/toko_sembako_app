@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat Penjualan</title>
+</head>
+<body>
+    {% include "navbar.html" %}
+    <h1>📊 Riwayat Penjualan</h1>
+
+    <h2>Total Omzet: Rp{{ total_omzet }}</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Tanggal</th>
+            <th>Produk</th>
+            <th>Varian</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+        </tr>
+        {% for s in sales %}
+        <tr>
+            <td>{{ s["created_at"] }}</td>
+            <td>{{ s["produk"] }}</td>
+            <td>{{ s["jenis"] }}</td>
+            <td>{{ s["jumlah"] }}</td>
+            <td>Rp{{ s["total"] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/sales?page={{ page - 1 }}">⬅ Prev</a>
+    <a href="/sales?page={{ page + 1 }}">Next ➡</a>
+
+    <a href="/">⬅️ Kembali</a>
+</body>
+</html>

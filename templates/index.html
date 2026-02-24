@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Toko Sembako</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {% include "navbar.html" %}
+    {% block content %}
+<h1>Home</h1>
+{% endblock %}
+    <h1>📦 Produk Toko</h1>
+
+    <h2>➕ Tambah Produk</h2>
+<form method="POST" action="/add-product">
+    <input type="text" name="nama" placeholder="Nama produk (contoh: Telur)" required>
+    <button type="submit">Tambah Produk</button>
+</form>
+
+
+<h2>➕ Tambah Varian</h2>
+<form method="POST" action="/add-variant">
+    <select name="product_id" required>
+        {% for p in products %}
+            <option value="{{ p.id }}">{{ p.nama }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="jenis" placeholder="Jenis (Besar / Sedang / Kecil)" required>
+    <input type="number" name="harga_beli" placeholder="Harga beli" required>
+    <input type="number" name="harga_jual" placeholder="Harga jual" required>
+    <input type="number" name="stok" placeholder="Stok" required>
+
+    <button type="submit">Tambah Varian</button>
+</form>
+
+
+    <hr>
+<hr>
+<h2>🧾 Penjualan</h2>
+
+<form method="POST" action="/sell">
+    <select name="variant_id" required>
+        {% for v in variants %}
+            <option value="{{ v['id'] }}">
+                {{ v.nama }} - {{ v.jenis }} (Stok: {{ v['stok'] }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="jumlah" placeholder="Jumlah beli" required>
+    <button type="submit">Jual</button>
+</form>
+<h2>📋 Daftar Product</h2>
+<ul>
+    {% for p in products %}
+        <li>
+            {{ p.nama }}
+            <a href="/delete-product/{{ p.id }}">Hapus</a>
+        </li>
+    {% endfor %}
+</ul>
+<h2>📋 Daftar Varian</h2>
+<ul>
+{% for v in variants %}
+    <li>
+        {{ v.nama }} - {{ v.jenis }}
+        | Stok: {{ v.stok }}
+        | Harga: Rp{{ v.harga_jual }}
+    </li>
+{% endfor %}
+</ul>
+
+
+</body>
+</html>
